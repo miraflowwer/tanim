@@ -1,0 +1,330 @@
+@font-face {
+  font-family: Archivo;
+  src: url(../../assets/fonts/archivo-latin.woff2);
+  font-display: swap;
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: Bitter;
+  src: url(../../assets/fonts/bitter-latin.woff2);
+  font-display: swap;
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  size-adjust: 101%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bitter Fallback";
+  src: local("Georgia");
+  size-adjust: 105%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+:root {
+  --paper: #fffef9;
+  --brand: #12482c;
+  --green: #165936;
+  --soft: #edf2e6;
+  --line: #d2dcd0;
+  --ink: #12261c;
+  --muted: #354f40;
+  --ui: Archivo, "Archivo Fallback", system-ui, sans-serif;
+  --display: Bitter, "Bitter Fallback", Georgia, serif;
+  color: var(--ink);
+  background: #f3f5ee;
+  font: 100%/1.55 var(--ui);
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--green);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+h1,
+h2 {
+  font: 700 1.5rem/1.15 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0.75em 0;
+}
+h2 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+p {
+  max-width: 65ch;
+}
+small,
+footer {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+button,
+input,
+summary,
+select,
+.primary,
+.skip {
+  font: 600 1rem/1.25 var(--ui);
+  color: var(--green);
+  cursor: pointer;
+  min-height: 46px;
+  min-width: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #758f7e;
+  border-radius: 9px;
+  background: var(--paper);
+  text-decoration: none;
+}
+a {
+  color: var(--green);
+  min-height: 46px;
+  min-width: 44px;
+  text-underline-offset: 0.2em;
+}
+nav a,
+header a {
+  text-decoration: none;
+}
+a,
+summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+input,
+select {
+  width: 100%;
+  color: var(--ink);
+  cursor: auto;
+}
+input[type="range"] {
+  padding: 0;
+}
+input[aria-invalid="true"] {
+  border-color: #8f2414;
+}
+label,
+legend {
+  display: block;
+  font-weight: 600;
+  margin: 0.8rem 0;
+}
+label :is(select, input) {
+  margin-top: 0.3rem;
+}
+button:hover,
+summary:hover,
+a:hover,
+[aria-pressed="true"],
+[aria-selected="true"] {
+  background: #e3f0dc;
+  color: #104429;
+  border-color: var(--green);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.primary,
+.danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green);
+  color: white;
+  margin: 1rem 0;
+  width: 100%;
+  min-height: 50px;
+}
+.primary:hover {
+  background: #104429;
+  color: white;
+}
+.danger,
+.danger:hover {
+  background: #8f2414;
+  color: white;
+}
+:focus-visible {
+  outline: 3px solid #9a5400;
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+details {
+  margin: 1rem 0;
+}
+summary {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding-inline: 0;
+}
+summary:before {
+  content: "+";
+  font-size: 1.2rem;
+}
+details[open] > summary:before {
+  content: "−";
+}
+section,
+dialog {
+  background: var(--paper);
+  padding: clamp(14px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px #12261c09;
+  margin: 1rem auto;
+}
+section > h1:first-child {
+  margin-top: 0;
+}
+section > button:not(.primary),
+section > a:not(.primary) {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin: 8px 0;
+}
+dialog {
+  margin: auto;
+  color: inherit;
+  width: min(92%, 440px);
+}
+dialog::backdrop {
+  background: #0b311d99;
+}
+article,
+aside,
+.summary,
+dl > div {
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+aside,
+.summary {
+  background: var(--soft);
+  margin: 1rem 0;
+  border-left: 4px solid var(--green);
+}
+[role="alert"] {
+  border-color: #9a5400;
+  background: #fff2cc;
+}
+.row,
+.chips,
+dl > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+dd {
+  margin: 0;
+  font-weight: bold;
+}
+.chips {
+  justify-content: flex-start;
+  margin: 1rem 0;
+}
+.chips button {
+  border-radius: 40px;
+  padding-inline: 0.65rem;
+}
+progress {
+  width: 100%;
+  height: 10px;
+}
+.fields,
+.cards,
+.workspace,
+.metrics {
+  display: grid;
+  gap: 1rem;
+}
+.stamp {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  font:
+    700 0.8125rem/1.3 Archivo,
+    "Archivo Fallback",
+    sans-serif;
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  white-space: nowrap;
+}
+.stamp span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.low {
+  color: #0f522b;
+  background: #e3f4e6;
+  fill: #3f8f5b;
+}
+.high {
+  color: #8f2414;
+  background: #fde7e2;
+  fill: url(#hatch);
+}
+.moderate {
+  color: #6e4200;
+  background: #fff2cc;
+  fill: url(#dot);
+}
+.no_data {
+  color: #434e48;
+  background: #ecefed;
+  fill: #b4bdb7;
+}
+@media (min-width: 640px) {
+  h1 {
+    font-size: 1.875rem;
+  }
+  h2 {
+    font-size: 1.375rem;
+  }
+  .fields,
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition: background-color 0.16s;
+  }
+  button:active {
+    transform: translateY(1px);
+  }
+  .stamp {
+    animation: stamp 0.18s ease-out;
+  }
+  @keyframes stamp {
+    from {
+      transform: translateY(3px);
+      opacity: 0.7;
+    }
+  }
+}
+
+/* Keep the cover stable even when local typefaces arrive on a slow link. */
+:root:has(.welcome) {
+  --display: Georgia, serif;
+  --ui: system-ui, sans-serif;
+}
