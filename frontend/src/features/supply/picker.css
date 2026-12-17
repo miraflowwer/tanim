@@ -1,0 +1,322 @@
+.supply-filters {
+  --forest: #143c30;
+  --muted: #425e54;
+  --edge: #728579;
+  --paper-warm: #fffcf3;
+  --hover: #edf6ef;
+  --gold: #ffce65;
+}
+main .supply-filters > button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 6px;
+  text-align: left;
+  background: white;
+  color: var(--forest);
+  border: 1px solid var(--edge);
+  padding: 10px 14px;
+  min-width: 0;
+  margin: 0;
+}
+.supply-filters > button small {
+  grid-column: 1/-1;
+  color: var(--muted);
+}
+.supply-filters > button span {
+  overflow-wrap: anywhere;
+}
+main .supply-filters > button:hover {
+  border-color: var(--forest);
+  background: var(--hover);
+}
+main .supply-top .fields > dialog.supply-picker {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: min(620px, 92dvh);
+  width: min(94vw, 620px);
+  max-height: 92dvh;
+  background: var(--paper-warm);
+  color: var(--forest);
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  box-shadow: 0 18px 70px #092f2040;
+}
+.supply-picker[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.supply-picker > div {
+  padding-inline: clamp(12px, 3vw, 24px);
+}
+.supply-picker .picker-head,
+.picker-actions,
+.picker-pages,
+.picker-groups,
+.supply-picker small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.picker-head {
+  justify-content: space-between;
+  padding-top: 12px;
+}
+.picker-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+main section.supply .supply-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: var(--forest);
+  border: 1px solid var(--edge);
+  margin: 0;
+  padding: 8px 12px;
+  box-shadow: none;
+  min-height: 42px;
+}
+.supply-picker [role="tablist"],
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+main section.supply .supply-picker [role="tab"] {
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+  text-align: left;
+  font-size: 0.92rem;
+}
+.supply-picker [role="tabpanel"] {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: 6px;
+  min-height: 0;
+}
+.picker-search {
+  position: relative;
+}
+.picker-search svg {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  pointer-events: none;
+}
+main section.supply .supply-picker input {
+  margin: 0;
+  background: white;
+  border-color: var(--edge);
+  color: var(--forest);
+  padding-left: 42px;
+  font-weight: 500;
+}
+.picker-groups {
+  margin: 12px 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+main section.supply .picker-groups button {
+  min-height: 34px;
+  padding: 5px 9px;
+  font-size: 0.85rem;
+  border-radius: 30px;
+}
+main section.supply .picker-grid button {
+  justify-content: space-between;
+  text-align: left;
+  gap: 4px;
+  font-size: 0.94rem;
+  min-height: 62px;
+}
+.picker-grid svg {
+  flex: none;
+}
+.picker-grid small {
+  font-weight: 500;
+  margin-top: 3px;
+}
+.picker-grid > div {
+  grid-column: 1/-1;
+}
+main section.supply .supply-picker button:enabled:hover {
+  background: var(--hover);
+  border-color: var(--forest);
+}
+main section.supply .supply-picker .picker-grid button[aria-pressed="true"] {
+  background: #d7efdf;
+  color: var(--forest);
+  border-color: #196044;
+}
+main
+  section.supply
+  .supply-picker
+  :is(button[role="tab"][aria-selected="true"], button.primary) {
+  background: var(--forest);
+  color: white;
+  border-color: var(--forest);
+}
+.picker-pages {
+  margin-top: 10px;
+  min-height: 24px;
+}
+.picker-pages small {
+  margin-right: auto;
+}
+.picker-actions {
+  border-top: 1px solid #d6ddca;
+  padding-block: 12px;
+  justify-content: flex-end;
+  background: white;
+}
+@media (max-width: 460px) {
+  .picker-grid {
+    grid-template-columns: 1fr;
+  }
+  .supply-picker[open] {
+    gap: 6px;
+  }
+  .picker-actions button {
+    font-size: 0.9rem;
+  }
+}
+
+main section.supply .supply-picker .picker-groups button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--forest);
+  border-color: #825409;
+}
+.supply-picker [role="tab"][aria-selected="true"] :is(small, svg) {
+  color: var(--gold);
+}
+.supply-picker :is(.picker-grid, .picker-pages) small,
+.supply-picker input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+main section.supply .supply-picker button.primary:enabled:hover {
+  background: #20583f;
+  color: white;
+}
+main section.supply .supply-picker button:disabled {
+  background: #f1f2ed;
+  color: #56665e;
+  opacity: 1;
+  border-color: #c6cec7;
+}
+.supply-filters :is(input, button):focus-visible {
+  outline: 3px solid #8b4800;
+  outline-offset: 2px;
+}
+.supply-picker::backdrop {
+  background: rgb(8 34 27 / 58%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .supply-picker[open] {
+    animation: picker-in 340ms cubic-bezier(0.2, 0.85, 0.25, 1);
+  }
+  .supply-picker[open]::backdrop {
+    animation: picker-shade 320ms ease-out;
+  }
+  .supply-picker[open][data-closing] {
+    animation: picker-out 190ms ease-in forwards;
+    pointer-events: none;
+  }
+  .supply-picker[open][data-closing]::backdrop {
+    animation: picker-shade 190ms ease-in reverse forwards;
+  }
+  .supply-filters button {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s,
+      transform 0.16s ease-out;
+  }
+  .supply-filters button:enabled:active {
+    transform: scale(0.97);
+  }
+  .supply-filters button svg,
+  .picker-search svg {
+    transition:
+      transform 0.24s ease-out,
+      color 0.2s;
+  }
+  .supply-filters > button:hover svg {
+    transform: translateY(2px);
+  }
+  .picker-head button:hover svg {
+    transform: rotate(90deg);
+  }
+  .picker-pages button:first-of-type:enabled:hover svg {
+    transform: translateX(-3px);
+  }
+  .picker-pages button:last-child:enabled:hover svg {
+    transform: translateX(3px);
+  }
+  .picker-search:focus-within svg {
+    transform: scale(1.13);
+    color: #287451;
+  }
+  .supply-picker [role="tab"][aria-selected="true"] svg,
+  .picker-grid button svg {
+    animation: picker-check 0.32s cubic-bezier(0.25, 1.6, 0.45, 1);
+  }
+  .picker-grid > button {
+    animation: picker-result 0.22s ease-out backwards;
+  }
+  .picker-grid > button:nth-child(n + 3) {
+    animation-delay: 35ms;
+  }
+  .picker-grid > button:nth-child(n + 5) {
+    animation-delay: 70ms;
+  }
+  @media (hover: hover) {
+    .supply-picker
+      :is(.picker-grid, .picker-groups, .picker-actions)
+      button:enabled:hover:not(:active) {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px #193e321a;
+    }
+  }
+}
+@keyframes picker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.955);
+  }
+}
+@keyframes picker-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes picker-shade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes picker-check {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-15deg);
+  }
+}
+@keyframes picker-result {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+}
