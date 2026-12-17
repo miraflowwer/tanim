@@ -1,4 +1,5 @@
 import { accepts } from "./schemas";
+import { staticApi } from "./staticApi";
 import { useMemo, createContext, useContext, useEffect, useState } from "react";
 export type Language = "en" | "tl";
 export type Crop = {
@@ -130,6 +131,17 @@ export async function api<T>(
   signal?: AbortSignal,
 ): Promise<T> {
   if (path === "map-geometry" && geometry) return geometry as T;
+  if (import.meta.env.VITE_STATIC_MODE === "true") {
+    try {
+      const data = await staticApi(path, method, body);
+      if (!accepts(path, data, method)) throw "invalid";
+      if (path === "map-geometry") geometry = data;
+      return data as T;
+    } catch (e) {
+      if (!signal?.aborted) console.error(method, path, e);
+      throw typeof e === "string" ? (e as Failure) : ("invalid" as Failure);
+    }
+  }
   const controller = new AbortController();
   const cancel = () => controller.abort();
   signal?.addEventListener("abort", cancel);

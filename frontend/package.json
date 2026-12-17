@@ -5,7 +5,7 @@
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "dev": "vite",
-    "test": "vitest run tests/draft.test.ts",
+    "test": "vitest run tests/draft.test.ts tests/staticApi.test.ts",
     "e2e": "playwright test",
     "build": "tsc --noEmit && vite build",
     "lint": "tsc --noEmit"
