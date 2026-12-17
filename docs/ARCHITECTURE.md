@@ -28,7 +28,7 @@ Each feature slice owns its routes or views, domain logic, and styles. Shared in
 
 ## Data and Analysis
 
-The [commodity mapping](../data/registry/psa_commodity_mapping.csv) connects **11 registry crops** — including `purple_yam` (`Ubi [Greater yam]`) — to PSA OpenSTAT quarterly production (metric tons), area planted or harvested (ha), and monthly nominal farmgate prices (₱/kg). Varieties for onion and eggplant remain separate. Source periods begin in 2020 or later based on PSA availability.
+The [commodity mapping](../data/registry/psa_commodity_mapping.csv) connects **11 registry crops** (including `purple_yam`, `Ubi [Greater yam]`) to PSA OpenSTAT quarterly production (metric tons), area planted or harvested (ha), and monthly nominal farmgate prices (₱/kg). Varieties for onion and eggplant remain separate. Source periods begin in 2020 or later based on PSA availability.
 
 Each JSON Lines row in `data/snapshots/observations.jsonl` stores geography ID, crop ID, indicator kind, exact commodity name, year, quarter or month number, numeric value, missing flag, and source table ID. Municipalities inherit PSA history from their parent province. Missing observations stay missing, and local hectare totals reflect only plans registered on the local machine.
 
@@ -41,12 +41,20 @@ Each JSON Lines row in `data/snapshots/observations.jsonl` stores geography ID, 
 
 ## Runtime API
 
-- `GET /api/health`, `GET /api/datasets`, `GET /api/planning-options` — service status, snapshot metadata/checksum, and the current plus seven upcoming harvest quarters.
-- `GET /api/crops`, `GET /api/crops/{crop_id}?geo=province_1401100000&q=1` — 90-crop catalog and province/region seasonal history (defaults to Benguet).
-- `GET /api/geographies`, `GET /api/map-geometry`, `GET /api/supply-map?crop=purple_yam` — Luzon municipality search, simplified GeoJSON boundaries, and regional comparisons (defaults to purple yam).
-- `POST /api/analysis` — compares a proposed planting draft against registered local hectares and PSA history without saving.
-- `GET /api/plans`, `POST /api/plans`, `DELETE /api/plans/{plan_id}`, `GET /api/cooperative/summary` — local cooperative ledger operations. Areas are stored as integer tenths of a hectare (`1` to `500`). Keep this unauthenticated app on localhost.
+- `GET /api/health`, `GET /api/datasets`, `GET /api/planning-options`: service status, snapshot metadata/checksum, and the current plus seven upcoming harvest quarters.
+- `GET /api/crops`, `GET /api/crops/{crop_id}?geo=province_1401100000&q=1`: 90-crop catalog and province/region seasonal history (defaults to Benguet).
+- `GET /api/geographies`, `GET /api/map-geometry`, `GET /api/supply-map?crop=purple_yam`: Luzon municipality search, simplified GeoJSON boundaries, and regional comparisons (defaults to purple yam).
+- `POST /api/analysis`: compares a proposed planting draft against registered local hectares and PSA history without saving.
+- `GET /api/plans`, `POST /api/plans`, `DELETE /api/plans/{plan_id}`, `GET /api/cooperative/summary`: local cooperative ledger operations. Areas are stored as integer tenths of a hectare (`1` to `500`). Keep this unauthenticated app on localhost.
 - On v1 database upgrade, `backend/shared/db.py` writes a SQLite backup beside the database before migrating to v2. Changed snapshots replace `observations` transactionally after SHA-256 verification.
+
+## Static GitHub Pages Build
+
+For zero-setup web previews without a running FastAPI server, TANIM supports an optional static build deployed via `.github/workflows/pages.yml`:
+
+1. `scripts/build_pages_data.py` bundles the crop and geography registries, `data/snapshots/manifest.json`, `data/snapshots/observations.jsonl`, and `data/geometry/luzon-regions.display.geojson` into `frontend/public/static-data/`.
+2. Building with `VITE_STATIC_MODE=true` configures relative asset paths in `frontend/vite.config.ts` and routes frontend `api()` calls to `frontend/src/shared/staticApi.ts`.
+3. `frontend/src/shared/staticApi.ts` evaluates seasonal history, supply comparisons, and risk checks in the browser while persisting local planting plans in `localStorage` (`tanim_local_plans_v1`).
 
 ## Review a Refresh
 

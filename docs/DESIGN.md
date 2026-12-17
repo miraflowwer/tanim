@@ -15,7 +15,7 @@ Every screen supports switching between English and Tagalog at any time while pr
 
 ## Comparing Luzon Regions
 
-The supply map pairs simplified Luzon regional boundaries with a selectable region list so every region — including smaller ones — stays easy to inspect by mouse, touch, or keyboard. Regions without PSA coverage (such as NCR) are clearly labeled as having no data.
+The supply map pairs simplified Luzon regional boundaries with a selectable region list so every region (including smaller ones) stays easy to inspect by mouse, touch, or keyboard. Regions without PSA coverage (such as NCR) are clearly labeled as having no data.
 
 <p align="center">
   <img src="assets/supply-map.png" width="760" alt="Luzon supply map comparing purple yam history across regions with a selectable region list.">

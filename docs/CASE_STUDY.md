@@ -28,7 +28,7 @@ A **smallholder** can switch to Tagalog on a phone, search any Luzon municipalit
 
 A **cooperative coordinator** can review member totals by municipality, crop, and quarter in the Cooperative Ledger, reopen any group directly in the simulator, and remove outdated plans.
 
-Where official PSA records are missing — such as NCR on the regional map — TANIM labels the gap as **No data** instead of disguising an unknown as low risk.
+Where official PSA records are missing (such as NCR on the regional map), TANIM labels the gap as **No data** instead of disguising an unknown as low risk.
 
 <p align="center">
   <img src="assets/mobile.png" width="280" alt="Mobile layout stacking area controls above the PSA history and crop comparisons.">
