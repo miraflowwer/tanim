@@ -1,0 +1,13 @@
+{
+  "name": "tanim",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": { "node": ">=20", "pnpm": ">=9" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "pnpm --dir frontend dev",
+    "build": "pnpm --dir frontend build",
+    "lint:frontend": "pnpm --dir frontend lint",
+    "install:frontend": "pnpm --dir frontend install"
+  }
+}
